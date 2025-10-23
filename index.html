@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NADA - Experiencia Futurista</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a2a, #1a1a3a);
+            color: #00ffff;
+            font-family: 'Orbitron', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            transition: background 0.5s ease;
+        }
+        
+        body.black-mode {
+            background: #000;
+        }
+        
+        /* Contenedor principal */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            transition: opacity 0.5s ease;
+        }
+        
+        .container.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Efecto de texto holográfico */
+        .hologram-text {
+            font-size: 8vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            color: transparent;
+            background: linear-gradient(45deg, #00ffff, #00aaff, #0088cc, #00ffff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: hologram 4s ease infinite, float 6s ease-in-out infinite;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        @keyframes hologram {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Efecto de proyección holográfica */
+        .hologram-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 170, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 136, 204, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            opacity: 0.7;
+            animation: hologram-shift 8s ease-in-out infinite;
+        }
+        
+        @keyframes hologram-shift {
+            0%, 100% {
+                transform: translateX(0) translateY(0);
+            }
+            25% {
+                transform: translateX(10px) translateY(5px);
+            }
+            50% {
+                transform: translateX(-5px) translateY(10px);
+            }
+            75% {
+                transform: translateX(5px) translateY(-5px);
+            }
+        }
+        
+        /* Líneas de conexión holográficas */
+        .hologram-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            animation: grid-move 20s linear infinite;
+        }
+        
+        @keyframes grid-move {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(40px, 40px);
+            }
+        }
+        
+        /* Efectos de partículas */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transition: opacity 0.5s ease;
+        }
+        
+        body.black-mode .particles {
+            opacity: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float-particle 15s infinite linear;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Botones */
+        .buttons {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-next {
+            background: linear-gradient(45deg, #00aaff, #0088cc);
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 170, 255, 0.7);
+        }
+        
+        .btn-trol {
+            background: linear-gradient(45deg, #ff3300, #cc2200);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 51, 0, 0.7);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px currentColor;
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        /* Mensajes */
+        .message {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            display: none;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            }
+        }
+        
+        /* Pantalla final */
+        .final-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            color: #fff;
+            font-size: 3rem;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 10;
+        }
+        
+        .final-screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* Jumpscare */
+        .jumpscare {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.1s ease;
+        }
+        
+        .jumpscare.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .jumpscare-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        /* Imagen final */
+        .final-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+        
+        .final-image.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .final-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hologram-text {
+                font-size: 12vw;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .final-screen {
+                font-size: 2rem;
+                padding: 20px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hologram-lines"></div>
+    <div class="hologram-effect"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container" id="mainContainer">
+        <h1 class="hologram-text">NADA</h1>
+        
+        <div class="buttons">
+            <button class="btn btn-next" id="nextBtn">Next</button>
+            <button class="btn btn-trol" id="trolBtn">Trol</button>
+        </div>
+        
+        <div class="message" id="message"></div>
+    </div>
+    
+    <div class="final-screen" id="finalScreen">
+        Ya no hay nada más que ver
+    </div>
+    
+    <div class="jumpscare" id="jumpscare">
+        <!-- Imagen de jumpscare desde carpeta RES -->
+        <img src="" alt="Jumpscare" class="jumpscare-img" id="jumpscareImg">
+    </div>
+    
+    <div class="final-image" id="finalImage">
+        <!-- Imagen final desde carpeta RES -->
+        <img src="" alt="Imagen Final" id="finalImg">
+    </div>
+
+   <script>
+    // Crear partículas animadas
+    document.addEventListener('DOMContentLoaded', function() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 8 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            // Posición inicial aleatoria
+            particle.style.left = `${Math.random() * 100}vw`;
+            
+            // Duración de animación aleatoria
+            const duration = Math.random() * 15 + 10;
+            particle.style.animationDuration = `${duration}s`;
+            
+            // Retraso aleatorio
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+        
+        // Funcionalidad de los botones
+        const nextBtn = document.getElementById('nextBtn');
+        const trolBtn = document.getElementById('trolBtn');
+        const message = document.getElementById('message');
+        const mainContainer = document.getElementById('mainContainer');
+        const finalScreen = document.getElementById('finalScreen');
+        const jumpscare = document.getElementById('jumpscare');
+        const finalImage = document.getElementById('finalImage');
+        const body = document.body;
+        
+        // Elementos de audio
+        const jumpscareAudio = new Audio('./mp3/jumpscare-sound.mp3');
+        jumpscareAudio.preload = 'auto';
+        
+        // Precargar imágenes
+        const jumpscareImg = document.getElementById('jumpscareImg');
+        const finalImg = document.getElementById('finalImg');
+        jumpscareImg.src = './RES/jumpscare-image.jpg';
+        finalImg.src = './RES/final-image.jpg';
+        
+        nextBtn.addEventListener('click', function() {
+            message.textContent = "No hay nada aún";
+            message.style.display = 'block';
+            
+            setTimeout(() => message.style.display = 'none', 3000);
+        });
+        
+        trolBtn.addEventListener('click', function() {
+            message.textContent = "Aca es trol solo existo no tengo conciencia o si?";
+            message.style.display = 'block';
+            
+            setTimeout(() => {
+                body.classList.add('black-mode');
+                mainContainer.classList.add('hidden');
+                
+                setTimeout(() => {
+                    finalScreen.classList.add('active');
+                    
+                    // Después de 2 segundos, viene el jumpscare
+                    setTimeout(() => {
+                        finalScreen.classList.remove('active');
+                        
+                        // 💀 Reproducir audio sincronizado con la imagen
+                        jumpscareAudio.currentTime = 0;
+                        jumpscareAudio.play().then(() => {
+                            jumpscare.classList.add('active');
+
+                            // 💡 Efecto de parpadeo rápido (impacto visual)
+                            body.style.transition = "none";
+                            body.style.backgroundColor = "#fff";
+                            setTimeout(() => body.style.backgroundColor = "#000", 100);
+
+                            // Después de 2 segundos mostrar imagen final
+                            setTimeout(() => {
+                                jumpscare.classList.remove('active');
+                                finalImage.classList.add('active');
+                            }, 2000);
+                        }).catch(e => {
+                            console.warn("El navegador bloqueó el audio, intenta hacer clic antes:", e);
+                            jumpscare.classList.add('active');
+                        });
+                        
+                    }, 2000);
+                }, 500);
+            }, 3000);
+        });
+    });
+</script>
+</body>
+</html>
